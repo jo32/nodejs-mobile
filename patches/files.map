@@ -3,6 +3,7 @@ build-Android-iOS-dest-os-and-toolchain-configure.py.patch	configure.py
 build-mobile-platform-settings-in-common.gypi.patch	common.gypi
 build-mobile-targets-in-node.gyp-node.gypi.patch	node.gyp
 build-mobile-targets-in-node.gyp-node.gypi.patch	node.gypi
+build-v8-mobile-host-target-settings-in-v8-gypfiles.patch	tools/v8_gypfiles/features.gypi
 build-v8-mobile-host-target-settings-in-v8-gypfiles.patch	tools/v8_gypfiles/toolchain.gypi
 build-v8-mobile-host-target-settings-in-v8-gypfiles.patch	tools/v8_gypfiles/v8.gyp
 build-gyp-mobile-flavor-handling-in-gyp-generators.patch	tools/gyp/pylib/gyp/common.py

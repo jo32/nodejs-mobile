@@ -16,10 +16,37 @@ Co-authored-by: Andre Staltz <andre@staltz.com>
 Co-authored-by: Julia Samól <j.samol@papers.ch>
 Co-authored-by: DiamondYuan <541832074@qq.com>
 ---
+ tools/v8_gypfiles/features.gypi  |   8 +++
  tools/v8_gypfiles/toolchain.gypi |  14 +++++
  tools/v8_gypfiles/v8.gyp         | 102 ++++++++++++++++++++++++++-----
- 2 files changed, 101 insertions(+), 15 deletions(-)
+ 3 files changed, 109 insertions(+), 15 deletions(-)
 
+diff --git a/tools/v8_gypfiles/features.gypi b/tools/v8_gypfiles/features.gypi
+index 95717992bc..3c24aaad65 100644
+--- a/tools/v8_gypfiles/features.gypi
++++ b/tools/v8_gypfiles/features.gypi
+@@ -314,6 +314,11 @@
+     # Sets --DV8_LITE_MODE.
+     'v8_enable_lite_mode%': 0,
+ 
++    # Lower limits mode: smaller fixed reservations (the JS dispatch table is 16 MB
++    # instead of 256 MB per isolate) and smaller maximum array sizes.
++    # Sets -DV8_LOWER_LIMITS_MODE.
++    'v8_lower_limits_mode%': 0,
++
+     # Enable the Turbofan compiler.
+     # Sets -dV8_ENABLE_TURBOFAN
+     'v8_enable_turbofan%': 1,
+@@ -354,6 +359,9 @@
+       ['v8_enable_lite_mode==1', {
+         'defines': ['V8_LITE_MODE',],
+       }],
++      ['v8_lower_limits_mode==1', {
++        'defines': ['V8_LOWER_LIMITS_MODE',],
++      }],
+       ['v8_enable_gdbjit==1', {
+         'defines': ['ENABLE_GDB_JIT_INTERFACE',],
+       }],
 diff --git a/tools/v8_gypfiles/toolchain.gypi b/tools/v8_gypfiles/toolchain.gypi
 index 3676848df8..61af0a4044 100644
 --- a/tools/v8_gypfiles/toolchain.gypi

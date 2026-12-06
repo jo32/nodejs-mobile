@@ -40,7 +40,13 @@ V8_LITE_MODE="--v8-lite-mode"
 # the host mksnapshot keeps the real compiler via v8_compiler_for_mksnapshot,
 # which is why builtin/snapshot generation still works. Maglev requires
 # TurboFan, so it must go too (it defaults on for arm64).
-V8_NO_TURBOFAN_GYP_DEFINES="v8_enable_turbofan=0"
+# v8_lower_limits_mode=1: every isolate (the main one and each worker thread)
+# otherwise reserves 256 MB of address space for its JS dispatch table, and iOS
+# gives an app without the extended-virtual-addressing entitlement too little
+# for several workers on 2-3 GB devices: the reservation fails and V8 aborts the
+# whole app. Lower limits reserve 16 MB (1M entries) and cap arrays at 16M
+# elements (fast ones at 8M). Strings, ArrayBuffers and the heap are unchanged.
+V8_NO_TURBOFAN_GYP_DEFINES="v8_enable_turbofan=0 v8_lower_limits_mode=1"
 V8_DISABLE_MAGLEV="--v8-disable-maglev"
 LITE_FLAGS=""
 if [ "$FLAVOR" = "lite" ]; then
